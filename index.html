@@ -7707,6 +7707,108 @@ const H3B = {
   plus(9, 3, H3B.herhaling);
 })();
 
+/* ===== 1 vwo: afstemming leerstof per paragraaf ===== */
+const V1G = {
+  /* 1.5 ribbe, zijvlaksdiagonaal of lichaamsdiagonaal */
+  zijvlak(l) { const L = lvOf(l);
+    if (L === 0) { const sets = { 'een ribbe': ['AB', 'BC', 'CD', 'AD', 'EF', 'FG', 'GH', 'EH', 'AE', 'BF', 'CG', 'DH'], 'een zijvlaksdiagonaal': ['AC', 'BD', 'EG', 'FH', 'AF', 'BE', 'BG', 'CF', 'CH', 'DG', 'AH', 'DE'], 'een lichaamsdiagonaal': ['AG', 'BH', 'CE', 'DF'] };
+      const soort = pick(Object.keys(sets)), s = pick(sets[soort]); return ho(`In balk ${M('ABCD.EFGH')} (met ${M('EFGH')} recht boven ${M('ABCD')}) teken je het lijnstuk ${M(s)}. Wat is ${M(s)}?`, soort, Object.keys(sets).filter(x => x !== soort).concat(['een hoogtelijn']).slice(0, 3).map(v => ({ v, r: v === 'een ribbe' ? 'Een ribbe verbindt twee buren langs de rand van een zijvlak.' : v === 'een lichaamsdiagonaal' ? 'Een lichaamsdiagonaal gaat dwars door de balk heen, niet over een zijvlak.' : v === 'een zijvlaksdiagonaal' ? 'Een zijvlaksdiagonaal ligt schuin over één zijvlak.' : 'Hoogtelijnen horen bij driehoeken.' })), 'Liggen de twee punten op hetzelfde zijvlak? En zijn het buren?', `${M(s)} is ${soort}.`); }
+    if (L === 1) return hq(`Hoeveel lichaamsdiagonalen heeft een balk?`, 4, [{ v: 12, r: 'Dat zijn de zijvlaksdiagonalen (of de ribben).' }, { v: 8, r: 'Elke lichaamsdiagonaal verbindt twee hoekpunten: 8 : 2.' }, { v: 2, r: 'Vanuit elk van de 8 hoekpunten vertrekt er één.' }], undefined, 'Vanuit elk hoekpunt gaat er één dwars door de balk.', '8 hoekpunten, elke diagonaal telt 2 hoekpunten: 4.');
+    return hq(`Hoeveel zijvlaksdiagonalen heeft een kubus?`, 12, [{ v: 6, r: 'Elk zijvlak heeft er twee.' }, { v: 4, r: 'Dat zijn de lichaamsdiagonalen.' }, { v: 24, r: 'Elk zijvlak heeft twee diagonalen, niet vier.' }], undefined, 'Tel per zijvlak.', '6 zijvlakken × 2 = 12.');
+  },
+  /* 2.3 helen uit de breuk halen en binnen de breuk brengen */
+  helen(l) { const L = lvOf(l), n = pick([3, 4, 5, 6, 7, 8]), h = R(1, 6), r = R(1, n - 1), t = h * n + r;
+    if (L !== 1) return ho(`Haal de helen uit de breuk ${M(`\\frac{${t}}{${n}}`)}.`, M(`${h}\\tfrac{${r}}{${n}}`), [{ v: M(`${h}\\tfrac{${n - r}}{${n}}`), r: h + ' × ' + n + ' = ' + h * n + '; er blijft ' + (t - h * n) + ' over.' }, { v: M(`${h + 1}\\tfrac{${r}}{${n}}`), r: 'Hoe vaak past ' + n + ' helemaal in ' + t + '?' }, { v: M(`${r}\\tfrac{${h}}{${n}}`), r: 'Het aantal helen komt vooraan, de rest in de teller.' }], `Hoe vaak past ${n} in ${t}?`, `${t} : ${n} = ${h} rest ${r}, dus ${M(`${h}\\tfrac{${r}}{${n}}`)}.`);
+    return hq(`Schrijf ${M(`${h}\\tfrac{${r}}{${n}}`)} als één breuk. Wat komt er in de teller?`, t, [{ v: h + r, r: 'Elke hele is ' + n + '/' + n + ': reken ' + h + ' × ' + n + ' + ' + r + '.' }, { v: h * r + n, r: 'Vermenigvuldig de helen met de noemer.' }, { v: h * n, r: 'Tel de ' + r + ' er nog bij.' }], undefined, 'Helen × noemer + teller.', `${h} × ${n} + ${r} = ${t}, dus ${M(`\\frac{${t}}{${n}}`)}.`);
+  },
+  /* 5.4 driehoeken tekenen met hoeken */
+  driehoektek(l) { const L = lvOf(l), a = R(30, 80), b = R(30, 80), z = R(4, 9);
+    if (L === 0) return hq(`Je tekent driehoek ${M('ABC')} met ${M(`AB = ${z}`)} cm, ${M(`\\angle A = ${a}^\\circ`)} en ${M(`\\angle B = ${b}^\\circ`)}. Hoe groot wordt ${M('\\angle C')}?`, 180 - a - b, [{ v: 360 - a - b, r: 'De drie hoeken van een driehoek zijn samen 180°.' }, { v: a + b, r: 'Trek de twee hoeken af van 180°.' }, { v: 90, r: 'Alleen bij een rechthoekige driehoek is dat zo.' }].filter(z2 => z2.v !== 180 - a - b), undefined, 'Hoekensom = 180°.', `180 − ${a} − ${b} = ${180 - a - b}°.`, '', '°');
+    if (L === 1) return ho(`Je tekent ${M('AB')}, dan bij ${M('A')} een hoek van ${a}° en bij ${M('B')} een hoek van ${b}°. Waar ligt ${M('C')}?`, 'op het snijpunt van de twee schuine benen', [{ v: 'midden boven AB', r: 'Dat geldt alleen als de twee hoeken gelijk zijn.' }, { v: `op ${z} cm van A`, r: 'De plek van C volgt uit de twee hoeken.' }, { v: 'op de verlenging van AB', r: 'C ligt boven AB, waar de benen elkaar snijden.' }], 'Trek beide benen door tot ze elkaar snijden.', 'Snijpunt van de benen.');
+    return ho(`Kun je een driehoek tekenen met ${M(`\\angle A = ${100 + R(0, 20)}^\\circ`)} en ${M(`\\angle B = ${80 + R(0, 10)}^\\circ`)}?`, 'nee, de twee hoeken zijn samen al meer dan 180°', [{ v: 'ja, als AB lang genoeg is', r: 'De lengte van AB maakt niet uit voor de hoeken.' }, { v: 'ja, het wordt een stomphoekige driehoek', r: 'Tel de twee hoeken op.' }, { v: 'alleen met een passer', r: 'De benen snijden elkaar nooit.' }], 'Tel de twee hoeken op.', 'Samen meer dan 180°.');
+  },
+  /* 5.6 hoekensom van een vierhoek */
+  vierhoeksom(l) { const L = lvOf(l), a = R(60, 120), b = R(60, 120), c = R(50, 110); const d = 360 - a - b - c;
+    if (d < 30 || d > 170) return V1G.vierhoeksom(l);
+    if (L !== 2) return hq(`In vierhoek ${M('PQRS')} is ${M(`\\angle P = ${a}^\\circ`)}, ${M(`\\angle Q = ${b}^\\circ`)} en ${M(`\\angle R = ${c}^\\circ`)}. Bereken ${M('\\angle S')}.`, d, [{ v: 540 - a - b - c, r: 'De hoeken van een vierhoek zijn samen 360°, niet 540°.' }, { v: a + b + c - 180, r: 'Trek de drie hoeken af van 360°.' }, { v: 360 - a - b, r: 'Trek ook ' + c + '° af.' }].filter(z => z.v > 0 && z.v !== d), undefined, 'Samen 360°.', `360 − ${a} − ${b} − ${c} = ${d}°.`, '', '°');
+    return ho(`Waarom zijn de hoeken van een vierhoek samen 360°?`, 'een diagonaal verdeelt de vierhoek in twee driehoeken van elk 180°', [{ v: 'omdat een vierhoek vier rechte hoeken heeft', r: 'Dat geldt alleen voor een rechthoek.' }, { v: 'omdat 4 × 90 = 360', r: 'De hoeken hoeven niet recht te zijn.' }, { v: 'dat is alleen zo bij een vierkant', r: 'Het geldt voor elke vierhoek.' }], 'Teken een diagonaal.', '2 × 180° = 360°.');
+  },
+  /* 7.3 cirkelsectoren */
+  sector(l) { const L = lvOf(l), r = R(3, 12), h = pick([30, 45, 60, 72, 90, 120, 135, 150, 240]); const opp = h / 360 * Math.PI * r * r, boog = h / 360 * 2 * Math.PI * r;
+    if (L === 0) return hq(`Een taartpunt is een sector met straal ${r} cm en middelpuntshoek ${h}°. Bereken de oppervlakte. Rond af op 1 decimaal.`, opp, [{ v: Math.PI * r * r, r: 'Dat is de hele cirkel; neem het deel ' + h + '/360.' }, { v: h / 360 * Math.PI * 2 * r, r: 'Gebruik π r² voor de oppervlakte, niet 2π r.' }, { v: h / 100 * Math.PI * r * r, r: 'Een cirkel heeft 360°, geen 100.' }], 1, 'Sector = (hoek : 360) × π r².', `${h}/360 × π × ${r}² ≈ ${NT(rnd(opp, 1))} cm².`, '', ' cm²');
+    if (L === 1) return hq(`Hoe lang is de boog van een sector met straal ${r} cm en middelpuntshoek ${h}°? Rond af op 1 decimaal.`, boog, [{ v: 2 * Math.PI * r, r: 'Dat is de omtrek van de hele cirkel.' }, { v: opp, r: 'Dat is de oppervlakte; voor de boog gebruik je 2π r.' }, { v: boog + 2 * r, r: 'Dat is de omtrek van de sector, met de twee stralen erbij.' }], 1, 'Boog = (hoek : 360) × 2π r.', `${h}/360 × 2π × ${r} ≈ ${NT(rnd(boog, 1))} cm.`, '', ' cm');
+    return hq(`Bereken de omtrek van een sector met straal ${r} cm en middelpuntshoek ${h}°. Rond af op 1 decimaal.`, boog + 2 * r, [{ v: boog, r: 'Tel de twee stralen er nog bij.' }, { v: boog + r, r: 'Er zijn twee stralen.' }, { v: 2 * Math.PI * r, r: 'Dat is de omtrek van de hele cirkel.' }], 1, 'Omtrek sector = boog + 2 × straal.', `${NT(rnd(boog, 1))} + 2 × ${r} ≈ ${NT(rnd(boog + 2 * r, 1))} cm.`, '', ' cm');
+  },
+};
+const V1B = {
+  zijvlak: OB('Zijvlaksdiagonalen en lichaamsdiagonalen', S`<p>Verbind je twee hoekpunten van een balk, dan zijn er drie mogelijkheden:</p><ul><li>een <b>ribbe</b>: de punten zijn buren langs de rand;</li><li>een <b>zijvlaksdiagonaal</b>: het lijnstuk ligt schuin over één zijvlak;</li><li>een <b>lichaamsdiagonaal</b>: het lijnstuk gaat dwars door de balk heen.</li></ul><p>Een balk heeft 12 ribben, 12 zijvlaksdiagonalen (twee per zijvlak) en 4 lichaamsdiagonalen.</p>`, [V1G.zijvlak], [['Zoek de twee hoekpunten op in de figuur.', 'Liggen ze op hetzelfde zijvlak? Dan is het een ribbe of een zijvlaksdiagonaal.', 'Niet op hetzelfde zijvlak: lichaamsdiagonaal.'], 'Teken onzichtbare lijnen gestippeld.']),
+  helen: OB('Helen uit de breuk halen', S`<p>Is de teller groter dan de noemer, dan kun je <b>helen uit de breuk halen</b>: kijk hoe vaak de noemer in de teller past. Zo is $\dfrac{17}{5} = 3\tfrac{2}{5}$, want $5$ past $3$ keer in $17$ en er blijft $2$ over.</p><p>Andersom breng je de helen <b>binnen de breuk</b>: $2\tfrac{3}{4} = \dfrac{2 \cdot 4 + 3}{4} = \dfrac{11}{4}$.</p>`, [V1G.helen], [['Deel de teller door de noemer.', 'Het aantal keer is het aantal helen.', 'De rest komt in de teller.'], 'Controleer: helen × noemer + rest = teller.']),
+  driehoektek: OB('Driehoeken tekenen met hoeken', S`<p>Ken je een zijde en de twee hoeken aan die zijde, dan teken je de driehoek zo: teken de zijde $AB$, zet met de geodriehoek bij $A$ en bij $B$ de gegeven hoeken uit en trek de benen door. Het snijpunt is $C$.</p><p>Zijn de twee hoeken samen $180^\circ$ of meer, dan snijden de benen elkaar niet en bestaat de driehoek niet.</p>`, [V1G.driehoektek], [['Teken de gegeven zijde.', 'Zet de twee hoeken uit.', 'Het snijpunt van de benen is het derde hoekpunt.'], 'De derde hoek is 180° min de twee andere.']),
+  vierhoeksom: OB('De som van de hoeken van een vierhoek', S`<p>Een diagonaal verdeelt elke vierhoek in twee driehoeken. Omdat de hoeken van elke driehoek samen $180^\circ$ zijn, zijn de hoeken van een <b>vierhoek samen $360^\circ$</b>.</p>`, [V1G.vierhoeksom], [['Tel de bekende hoeken op.', 'Trek de som af van 360°.', 'Controleer of de uitkomst kan.'], 'Driehoek: 180°, vierhoek: 360°.']),
+  sector: OB('Sectoren', S`<p>Een <b>sector</b> is een deel van een cirkel tussen twee stralen, zoals een taartpunt. De <b>middelpuntshoek</b> bepaalt welk deel van de cirkel het is: bij $90^\circ$ is dat $\tfrac{90}{360} = \tfrac{1}{4}$ deel.</p><p class="formule">oppervlakte $= \dfrac{\text{hoek}}{360} \cdot \pi r^2$ en boog $= \dfrac{\text{hoek}}{360} \cdot 2\pi r$</p><p>De omtrek van een sector is de boog plus twee keer de straal.</p>`, [V1G.sector], [['Bepaal welk deel van de cirkel de sector is: hoek : 360.', 'Vermenigvuldig met de oppervlakte of de omtrek van de hele cirkel.', 'Voor de omtrek van de sector: tel twee stralen op bij de boog.'], 'Gebruik de straal, niet de diameter.']),
+};
+/* 1 vwo: paragrafen opnieuw samenstellen */
+(() => {
+  const P = n => PARS['OB1V_' + n];
+  if (!P(1)) return;
+  const tt = q => (Array.isArray(q) ? q[0] : q.t), bl = q => (Array.isArray(q) ? q[1] : q.blokken);
+  const zet = (n, pi, blokken) => { if (P(n)[pi]) P(n)[pi] = [tt(P(n)[pi]), blokken.filter(Boolean)]; };
+  const vind = (n, pi, re) => bl(P(n)[pi]).find(b => b && typeof b === 'object' && re.test(b.t));
+  const ptT = b => { const [id, lv] = b.split(':'); return (PT[id] && PT[id][+lv]) || T[id].naam; };
+  const filt = (n, pi, re) => bl(P(n)[pi]).map(b => { if (!b) return b; if (typeof b === 'string') { const [id, lv] = b.split(':'); return { ...fbH1(b, re), t: ptT(b), u: T[id].levels[+lv].u }; } return fbH1(b, re); });
+  const zonderVlak = /inhoud|cm³|dm³|oppervlakte|omtrek|cm²|m²|\\pi|liter|karton/;
+  /* H1 */
+  zet(1, 0, [...filt(1, 0, zonderVlak).filter(b => !(b && /uitslag/i.test(b.t))), H1B.uitslag]);
+  zet(1, 1, [H1B.kubusbenoem]);
+  zet(1, 2, [H1B.balkbenoem]);
+  zet(1, 3, [H1B.cirkelbenoem]);
+  zet(1, 4, [H1B.passerdriehoek, ...filt(1, 4, /som van|hoeken|°/), V1B.zijvlak]);
+  zet(1, 5, filt(1, 5, zonderVlak));
+  /* H2 */
+  zet(2, 0, filt(2, 0, /\^/));
+  zet(2, 1, [H2B.priem, ...bl(P(2)[1])]);
+  zet(2, 2, [...filt(2, 2, /: \\frac|\\frac\{[^}]*\} :|glazen van|stukken van/), V1B.helen, H1B.breukverm]);
+  zet(2, 3, filt(2, 3, /\\times|×|\\cdot/));
+  zet(2, 4, [...bl(P(2)[4]), H1B.negbreukH1]);
+  /* H3 */
+  zet(3, 0, filt(3, 0, /grafiek van|snijpunt/));
+  zet(3, 2, [...filt(3, 2, /kwadrant|procentuele|snijpunt/), H1B.globaal]);
+  zet(3, 4, [...bl(P(3)[4]), H1B.tienu]);
+  /* H4 */
+  { const oud = bl(P(4)[2]).filter(b => b && typeof b === 'object');
+    zet(4, 0, [...bl(P(4)[0]), H1B.grootafr]);
+    zet(4, 1, [...bl(P(4)[1]), H1B.schatten]);
+    zet(4, 2, [H1B.praktischH1]);
+    zet(4, 4, [...oud.filter(b => /verhouding/i.test(b.t)), ...bl(P(4)[4]), ...oud.filter(b => /snelheid/i.test(b.t))]); }
+  /* H5 */
+  zet(5, 0, filt(5, 0, /afstand van het punt|\$y = /));
+  zet(5, 3, [...bl(P(5)[3]), V1B.driehoektek]);
+  zet(5, 4, bl(P(5)[4]).filter(b => !(b && typeof b === 'object' && /evenwijdig/i.test(b.t))));
+  { const drie = bl(P(5)[5]).find(b => b && (typeof b === 'string' || /driehoek/i.test(b.t) && !/gelijkbenig/i.test(b.t))), fig = vind(5, 5, /in een figuur/);
+    zet(5, 5, [drie, V1B.vierhoeksom, fig ? { ...fbH1(fig, /buitenhoek|verlengde|gelijkbenig|AC = BC|regelmatig/i), u: S`<p>De drie hoeken van een driehoek zijn samen $180^\circ$ en de vier hoeken van een vierhoek samen $360^\circ$. In een figuur met meerdere driehoeken bereken je de hoeken stap voor stap: gebruik ook dat hoeken op een rechte lijn samen $180^\circ$ zijn en dat overstaande hoeken gelijk zijn.</p>` } : null]); }
+  /* H6 */
+  zet(6, 0, [...filt(6, 0, /\^\{?[3-9]|a\^\{|\)\^\{/), H1B.wortelH1]);
+  zet(6, 2, [H1B.grafsoort, ...filt(6, 2, /\(x [+-]|symmetrieas/)]);
+  zet(6, 3, [H1B.letterH1, ...bl(P(6)[3])]);
+  zet(6, 4, [H1B.herlminH1]);
+  zet(6, 5, [V2B.breukvereenv, ...bl(P(6)[5])]);
+  /* H7 */
+  zet(7, 0, [...filt(7, 0, /\^2|\\text\{ ?ha\}|\bha\b|are\b|uur|minuten|seconden/).filter(b => !(b && /tijd/i.test(b.t))), H1B.schaalH1]);
+  zet(7, 1, [...bl(P(7)[1]).filter(b => b && /maten/i.test(typeof b === 'string' ? ptT(b) : b.t)), H1B.oppH1, ...bl(P(7)[1]).filter(b => b && typeof b === 'object' && /rooster/i.test(b.t)).map(b => fbH1(b, /driehoek|parallellogram|trapezium/))]);
+  zet(7, 2, [...bl(P(7)[2]), V1B.sector]);
+  /* H8 */
+  zet(8, 2, filt(8, 2, /\)\^|\\frac|\\dfrac|\^\{?-/));
+  zet(8, 3, filt(8, 3, /0\{,\}0|10\^\{-|nanometer/));
+  zet(8, 4, filt(8, 4, /\)\^|\^\{?-|\(\d+x\)\^/));
+  /* theorie bijwerken waar die verder gaat dan het boek */
+  const U = (n, pi, re, f) => { const b = bl(P(n)[pi]).find(x => x && typeof x === 'object' && re.test(x.t)); if (b) b.u = f(b.u); };
+  U(1, 5, /prisma/i, u => u.replace(/<li>inhoud[^<]*<\/li>/, '').replace(/;<\/li><\/ul>/, '.</li></ul>'));
+  U(1, 5, /piramide/i, u => u.replace(/<p>De <b>hoogte<\/b>[^<]*<\/p>/, '').replace(/[^.<]*inhoud[^.<]*\./g, ''));
+  U(8, 3, /wetenschappelijke/i, () => S`<p>Heel grote getallen schrijf je in de <b>wetenschappelijke notatie</b>: een getal van 1 tot 10 keer een macht van 10. Zo is $3\,450\,000 = 3{,}45 \cdot 10^6$: de komma schuift 6 plaatsen.</p><p>De rekenmachine laat zulke getallen soms zien als <b>3.45E6</b> of $3{,}45 \times 10^{6}$. Schrijf het antwoord altijd netjes als $3{,}45 \cdot 10^6$.</p>`);
+  U(8, 4, /rekenregels/i, () => S`<p>Rekenregels voor machten met hetzelfde grondtal:</p><ul><li>vermenigvuldigen: tel de exponenten op, $a^3 \cdot a^5 = a^8$;</li><li>delen: trek de exponenten van elkaar af, $\dfrac{a^7}{a^3} = a^4$.</li></ul><p>Bij een som of verschil kun je alleen gelijksoortige termen samennemen: $3a^2 + 5a^2 = 8a^2$, maar $a^2 + a^3$ blijft staan.</p>`);
+})();
+
+
 /* ===== Extra contexten: per paragraaf een bron met veel verschillende situaties,
    zodat een oefenronde nooit dezelfde vraag met andere getallen bevat ===== */
 /* deck: elke situatie komt pas terug als alle andere situaties geweest zijn */
@@ -10907,7 +11009,7 @@ OB_KOPPEL.forEach(r => { if (/^OB2[HV]_7$/.test(r[0]) && r[1] === 3 && typeof r[
     const ts = k[0].split(' '); const fr = alle.filter(f => f.tags && f.tags.some(t => ts.includes(t)) && !(k[1] && [0, 1, 2].some(() => k[1].test(tekst(f)))));
     r[2] = fr.length ? deckGen(fr, false) : null; }); }
 /* extra opdrachten koppelen (alleen als de paragraaftitel klopt) */
-{ const NK = [['n_praktisch', 'OB1H_4', 2, /praktisch/i], ['n_hoeksom', 'OB1H_5', 5, /hoekensom/i], ['n_hoeksom', 'OB1V_5', 5, /hoekensom/i],
+{ const NK = [['n_praktisch', 'OB1H_4', 2, /praktisch/i], ['n_praktisch', 'OB1V_4', 2, /praktisch/i], ['n_hoeksom', 'OB1H_5', 5, /hoekensom/i], ['n_hoeksom', 'OB1V_5', 5, /hoekensom/i],
     ['n_schaal', 'OB1H_7', 0, /lengte/i], ['n_lengtemaat', 'OB1H_7', 0, /lengte/i], ['n_lengtemaat', 'OB1V_7', 0, /lengte/i], ['n_schaal', 'OB1V_7', 0, /lengte/i],
     ['n_inhoud', 'OB1H_7', 3, /inhoud/i], ['n_inhoud', 'OB1V_7', 3, /inhoud/i], ['n_aanzicht', 'OB1H_7', 4, /aanzicht/i], ['n_aanzicht', 'OB1V_7', 4, /aanzicht/i],
     ['n_haakjes', 'OB1H_8', 1, /haakjes/i], ['n_haakjes', 'OB1V_8', 1, /haakjes/i], ['n_haakjes', 'OB2H_1', 0, /haakjes/i], ['n_haakjes', 'OB2V_1', 0, /haakjes/i],
@@ -10927,6 +11029,18 @@ OB_KOPPEL.forEach(r => { if (/^OB2[HV]_7$/.test(r[0]) && r[1] === 3 && typeof r[
     ['n_persp', 'VC8', 3, /perspectief/i], ['n_persp', 'VC13', 0, /perspectief/i], ['n_gulden', 'VC13', 2, /gulden/i]];
   const titel = (k, i) => { const q = PARS[k] && PARS[k][i]; return q ? (Array.isArray(q) ? q[0] : q.t) : ''; };
   NK.forEach(([tag, k, i, re]) => { if (re.test(titel(k, i))) OB_KOPPEL.push([k, i, tag]); else console.warn('koppeling overgeslagen', tag, k, i, titel(k, i)); }); }
+/* 1 vwo: contexten per paragraaf afgestemd */
+{ const V1K = { '1.2': ['kubus h1kubus', /cm³|dm³|dm²|m²|omtrek|inhoud|liter|blokjes/], '1.3': ['balk h1balk', /liter|cm³|m²|dm²|hek|kubusjes/], '1.4': ['h1cirkel', null],
+    '1.5': ['veelhoek diagonaal h1veelhoek', /cm³|inhoud|som van alle hoeken|omtrek|regelmatige zeshoek/], '1.6': ['prisma piramide h1piramide', /inhoud|m³|cm²|karton/],
+    '2.1': ['bewerk', /\^2|\)\^/], '2.3': ['breuk', /glazen van|stukken van/], '2.4': ['negopt', /×|\\times|\\cdot/], '3.3': ['grafiek', /kwadrant|procentuele|snijpunt/],
+    '4.3': ['praktisch h1praktisch', /film|minuten en|liter per|1 op/], '5.1': ['lijnen h1lijnen', /afstand van een punt/], '5.6': ['hoekensom', /regelmatig/],
+    '6.3': ['kwadgrafiek h1grafsoort', /symmetrisch|verschilt|verandert de grafiek/], '6.4': ['rekenletters h1letters', /a\^2/], '6.5': ['herleiden h1herl', /\)\^2|haakjes|\(/],
+    '7.2': ['opp h1opp', null], '8.1': ['herleiden h1herl', /\)\^2|haakjes/], '8.3': ['macht', /\^0|inhoud/], '8.4': ['wetnot h1wetnot', /0,0|10\^\{-|nanometer/], '8.5': ['machtletter', /\)\^\{?\d|\(6x\)/] };
+  const alle = [...OB_BANKS.flatMap(b => b.frames), ...OB_EXTRA];
+  const tekst = f => { try { const q = f(1); return String(q.v) + ' ' + String(q.a); } catch (e) { return ''; } };
+  OB_KOPPEL.forEach(r => { if (!/^OB1V_\d$/.test(r[0]) || typeof r[2] !== 'string' || /^n_/.test(r[2])) return; const k = V1K[r[0].slice(5) + '.' + (r[1] + 1)]; if (!k) return;
+    const ts = k[0].split(' '); const fr = alle.filter(f => f.tags && f.tags.some(t => ts.includes(t)) && !(k[1] && [0, 1, 2].some(() => k[1].test(tekst(f)))));
+    r[2] = fr.length ? deckGen(fr, false) : null; }); }
 OB_KOPPEL.forEach(([k, pi, g]) => { const gen = typeof g === 'string' ? obDeck(g) : g; if (gen) voegToe(k, pi, gen); });
 
 /* ===== Eindexamenopgaven (havo 5 en vwo 6): uitgebreide context met deelvragen en punten ===== */
